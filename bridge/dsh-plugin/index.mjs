@@ -68,8 +68,25 @@ export function apply(ctx) {
   }));
 
   ctx.tools.register(makeTool({
+    name: "codex_start",
+    description: "Create a completely independent Codex task with no inherited conversation history, then run a prompt in it. Use this for a genuinely new task; use codex_fork only when inherited context is intentional.",
+    parameters: {
+      text: { type: "string", required: true, description: "The complete task to run in the independent Codex thread." },
+      name: { type: "string", description: "Optional title for the new Codex task." },
+    },
+    execute: async ({ text, name: taskName }) => {
+      await ensureController(ctx);
+      return request("/v1/start", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ text, name: taskName || undefined }),
+      });
+    },
+  }));
+
+  ctx.tools.register(makeTool({
     name: "codex_fork",
-    description: "Create a new Codex task that inherits an explicitly selected task's history, then run a prompt in the new task. Prefer this over modifying the source task.",
+    description: "Create a Codex task that intentionally inherits an explicitly selected task's history, then run a prompt in the fork. Do not use this for an unrelated new task; use codex_start instead.",
     parameters: {
       thread_id: { type: "string", required: true, description: "The source Codex thread id." },
       text: { type: "string", required: true, description: "The task to run in the new fork." },

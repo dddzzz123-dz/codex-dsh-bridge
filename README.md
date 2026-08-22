@@ -70,12 +70,13 @@ Inside DSH, the persistent plugin exposes:
 - `codex_threads`
 - `codex_context`
 - `codex_ask`
+- `codex_start`
 - `codex_fork`
 - `codex_continue`
 - `codex_check`
 - `codex_respond`
 
-Prefer `codex_context` for read-only inspection and `codex_fork` for execution. `codex_continue` requires explicit user authorization and the exact confirmation value `WRITE_TO_EXISTING_THREAD`.
+Prefer `codex_context` for read-only inspection. Use `codex_start` for an unrelated new task and `codex_fork` only when the selected task's history is intentionally required. `codex_continue` requires explicit user authorization and the exact confirmation value `WRITE_TO_EXISTING_THREAD`.
 
 ## Configuration
 
@@ -109,4 +110,3 @@ Do not put API keys, OAuth tokens, cookies, credentials, private conversation ex
 ## License
 
 MIT
-

@@ -68,7 +68,7 @@ Requests are serialized. Each operation starts App Server, loads the relevant ta
 - Bind only to loopback. The controller has no user authentication.
 - The dedicated bridge task starts with read-only sandboxing and approval policy `never`.
 - Reading another task is bounded to recent turns and 30,000 characters.
-- Prefer forking. Continuing an existing task requires `WRITE_TO_EXISTING_THREAD`.
+- Prefer `codex_start` for unrelated work and fork only when inherited history is needed. Continuing an existing task requires `WRITE_TO_EXISTING_THREAD`.
 - Active tasks are rejected to reduce collisions with live desktop work.
 - Do not forward credentials or broad private histories.
 
@@ -89,4 +89,3 @@ Requests are serialized. Each operation starts App Server, loads the relevant ta
 4. Confirm the DSH profile patch still points to the cloned repository's `bridge/dsh-plugin/index.mjs`.
 5. If a task remains “open elsewhere” after a bridge request is complete, stop the controller, verify no `codex app-server` child remains, and retry from the desktop application.
 6. If DSH loses the tools after an upgrade, inspect the DSH/Cordis compatibility before rewriting user state.
-

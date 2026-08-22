@@ -29,7 +29,8 @@ Use the persistent DSH tools:
 - `codex_threads`: discover candidate Codex tasks.
 - `codex_context`: read a bounded snapshot without modifying the task.
 - `codex_ask`: submit work to the dedicated bridge task, optionally with selected read-only context.
-- `codex_fork`: inherit a selected task in a new desktop-visible task. Prefer this for execution.
+- `codex_start`: create a desktop-visible Codex task with no inherited history. Prefer this for unrelated new work.
+- `codex_fork`: inherit a selected task in a new desktop-visible task. Use only when that history is intentionally required.
 - `codex_continue`: write to an existing task only after explicit authorization for that exact task.
 - `codex_check`: poll a queued bridge request.
 - `codex_respond`: answer a pending Codex interaction with a matching structured result.
@@ -41,11 +42,10 @@ For `codex_continue`, require the literal confirmation `WRITE_TO_EXISTING_THREAD
 - Give the other agent a bounded task, exact file paths, expected output, and modification policy.
 - Keep secrets, cookies, API keys, OAuth tokens, and private exports out of prompts and logs.
 - Treat responses as suggestions until the coordinating agent verifies them.
-- Prefer read-only context and forks over mutating existing tasks.
+- Prefer read-only context, independent tasks, or intentional forks over mutating existing tasks.
 - Do not claim shared memory. Only explicitly transferred context crosses the bridge.
 - Do not assume DeepSeek can read images or operate the computer. Separate verified plugins are required.
 
 ## Setup And Troubleshooting
 
 Read [references/bridge-reference.md](references/bridge-reference.md) for installation, configuration, protocol details, platform limits, and recovery steps.
-

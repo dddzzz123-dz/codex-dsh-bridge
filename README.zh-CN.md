@@ -68,12 +68,13 @@ DSH 持久插件提供：
 - `codex_threads`
 - `codex_context`
 - `codex_ask`
+- `codex_start`
 - `codex_fork`
 - `codex_continue`
 - `codex_check`
 - `codex_respond`
 
-读取上下文时优先使用 `codex_context`，需要执行任务时优先使用 `codex_fork`。直接继续已有任务必须获得用户针对该任务的明确授权，并传入 `WRITE_TO_EXISTING_THREAD`。
+读取上下文时优先使用 `codex_context`。无关的新任务使用 `codex_start`；只有确实需要继承所选任务历史时才使用 `codex_fork`。直接继续已有任务必须获得用户针对该任务的明确授权，并传入 `WRITE_TO_EXISTING_THREAD`。
 
 ## 主要限制
 
@@ -94,4 +95,3 @@ DSH 持久插件提供：
 ## 许可证
 
 MIT
-

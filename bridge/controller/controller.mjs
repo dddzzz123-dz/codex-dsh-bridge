@@ -89,6 +89,15 @@ const server = http.createServer(async (req, res) => {
         ...(contextThreadId ? { contextThreadId } : {}),
       });
     }
+    if (req.method === "POST" && url.pathname === "/v1/start") {
+      const body = await readBody(req);
+      if (typeof body.text !== "string" || !body.text.trim()) return json(res, 400, { ok: false, error: "text is required" });
+      return queueRequest(res, {
+        mode: "start",
+        text: body.text,
+        name: optionalString(body.name),
+      });
+    }
     if (req.method === "POST" && url.pathname === "/v1/fork") {
       const body = await readBody(req);
       if (typeof body.threadId !== "string" || !body.threadId.trim()) return json(res, 400, { ok: false, error: "threadId is required" });
@@ -203,7 +212,20 @@ async function runRequest(requestId) {
   app.on("notification", onNotification);
   try {
     await app.start();
-    if (request.mode === "fork") {
+    if (request.mode === "start") {
+      const started = await app.request("thread/start", {
+        cwd: workspace,
+        approvalPolicy: "never",
+        sandbox: "read-only",
+        serviceName: "dsh_codex_bridge",
+      });
+      targetThreadId = started.thread.id;
+      request.threadId = targetThreadId;
+      await app.request("thread/name/set", {
+        threadId: targetThreadId,
+        name: request.name || `DSH task ${targetThreadId.slice(0, 8)}`,
+      });
+    } else if (request.mode === "fork") {
       await assertThreadNotActive(request.sourceThreadId);
       const forked = await app.request("thread/fork", { threadId: request.sourceThreadId });
       targetThreadId = forked.thread.id;
